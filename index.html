@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用 Codex 修好一个搜索框｜Codex 实战指南</title>
+  <meta name="description" content="输入带空格的关键词，直接试出搜索失败的原因。用一段能复制的 Codex 任务、一个小函数和四个测试练习调试，继续阅读中文安装教程与项目指南。">
+  <meta name="google-adsense-account" content="ca-pub-2228193488482404">
+  <link rel="canonical" href="https://aka-vijay.github.io/">
+  <meta name="theme-color" content="#081811">
+  <meta property="og:title" content="用 Codex 修好一个搜索框｜Codex 实战指南">
+  <meta property="og:description" content="在浏览器里重现搜索故障，再把可验证的任务交给 Codex。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aka-vijay.github.io/">
+  <style>
+    :root { --ink:#10251b; --deep:#081811; --mint:#41e9a2; --muted:#52695d; --line:#ced8d0; --mono:Consolas,monospace; }
+    * { box-sizing:border-box }
+    body { margin:0; color:var(--ink); background:#f7f8f2; font:16px/1.8 "Microsoft YaHei", "PingFang SC", sans-serif }
+    a { color:inherit; text-decoration:none }
+    a:hover { text-decoration:underline; text-underline-offset:5px }
+    :focus-visible { outline:3px solid #28b884; outline-offset:4px }
+    button,input { font:inherit; color:inherit }
+    button { cursor:pointer }
+    .wrap { width:min(1120px,90%); margin:auto }
+    header,footer,.hero { background:var(--deep); color:#f3fbf5 }
+    header { border-bottom:1px solid #284338 }
+    header .wrap,nav,footer .wrap,.brand,.actions,.switch,.bar { display:flex; align-items:center; gap:22px }
+    header .wrap,footer .wrap,.bar { justify-content:space-between }
+    header .wrap { min-height:72px }
+    .brand { gap:11px; font-size:18px; font-weight:700; white-space:nowrap }
+    .brand span { background:var(--mint); color:var(--deep); padding:8px; border-radius:5px; font:bold 16px/1 var(--mono) }
+    nav { font-size:14px; color:#cedfd6 }
+    .hero { background-image:radial-gradient(ellipse at 82% 65%,#12392c,transparent 58%) }
+    .grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:7% }
+    .hero .wrap { padding:76px 0 86px }
+    .kicker { display:flex; align-items:center; gap:12px; color:#08704a; font:600 14px/1.5 var(--mono); letter-spacing:.06em }
+    .kicker:before { content:""; width:24px; height:2px; background:currentColor }
+    .hero .kicker,h1 span { color:var(--mint) }
+    h1,h2,h3,p,pre { margin:0 }
+    h1 { margin:25px 0 22px; font-size:clamp(42px,5vw,68px); line-height:1.18; letter-spacing:-.04em }
+    .intro { color:#b4ccbf; max-width:28em; font-size:17px }
+    .actions { flex-wrap:wrap; margin-top:30px; font-size:15px }
+    .primary { padding:12px 19px; color:var(--deep); background:var(--mint); border-radius:6px; font-weight:700 }
+    .primary:hover { background:#75f4be; text-decoration:none }
+    .demo { color:var(--ink); background:#fcfdf9; border-radius:14px; padding:24px 26px; box-shadow:0 16px 50px #0003 }
+    .demo h2 { font-size:17px; margin:0 }
+    .switch { padding:4px; gap:0; background:#e7ede8; border-radius:7px }
+    .switch button { padding:6px 13px; border:0; border-radius:5px; background:none; font-size:14px; line-height:1.4 }
+    .switch button[aria-pressed=true] { color:white; background:#11553e }
+    .query { display:flex; gap:12px; align-items:center; border:1px solid #a7bcae; border-radius:6px; margin:22px 0 6px; padding:12px 15px }
+    .query:focus-within { border-color:#15875f; box-shadow:0 0 0 2px #15875f33 }
+    .query input { min-width:0; width:100%; font:18px var(--mono); outline:none; background:none; border:0 }
+    .detail { display:block; font:14px/1.6 var(--mono); color:var(--muted); overflow-wrap:anywhere }
+    .results { min-height:108px; margin:16px 0; padding:14px; border-radius:6px; background:#edf3ee; display:flex; flex-direction:column; justify-content:center; gap:2px; font-size:15px }
+    .results strong { color:#08623f }
+    .results a { text-decoration:underline; text-underline-offset:4px }
+    .results span { color:var(--muted) }
+    .demo .bar:last-child { font-size:14px; color:var(--muted) }
+    .reset { padding:4px 0; border:0; color:#08623f; background:none; font-size:14px; white-space:nowrap }
+    .lesson { padding:70px 0 }
+    h2 { font-size:clamp(26px,3vw,36px); line-height:1.35; letter-spacing:-.035em; margin:14px 0 }
+    .lesson p,.steps p { color:var(--muted) }
+    .lesson a,.steps a { color:#066e48; text-decoration:underline; text-underline-offset:4px; font-weight:600 }
+    .lesson p + p { margin-top:14px }
+    pre { color:#e0f0e6; padding:22px 24px; background:#0b2119; white-space:pre-wrap; overflow-wrap:anywhere; border-radius:8px; font:15px/1.85 var(--mono) }
+    pre em { color:var(--mint); font-style:normal }
+    .code-head { margin-bottom:8px; font-size:14px; color:var(--muted) }
+    .steps { border-top:1px solid var(--line); padding:52px 0 62px }
+    .steps .grid { margin-top:24px; align-items:start }
+    .task { padding:22px; background:#e4eee6; border-left:3px solid #17885a }
+    .task p { margin:8px 0 12px; color:var(--ink) }
+    .task button { padding:7px 14px; border-radius:5px; border:1px solid #13573a; color:#13573a; background:transparent; font-size:14px }
+    .task button:hover { background:#d2e6d8 }
+    h3 { font-size:19px }
+    ol { margin:12px 0; padding-left:1.4em }
+    li { padding:3px 0 }
+    li::marker { font:600 14px var(--mono); color:#168055 }
+    .more { border-top:1px solid var(--line); padding:45px 0 70px }
+    .more a { border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:17px 0; gap:12px; font-size:18px; font-weight:600 }
+    .more span { color:#09724a }
+    footer .wrap { padding:28px 0; font-size:14px; color:#b4ccbf; flex-wrap:wrap }
+    @media(max-width:840px) {
+      .grid { grid-template-columns:minmax(0,1fr); gap:28px }
+      .wrap { width:min(92%,600px) }
+      .hero .wrap,.lesson,.steps,.more { padding:38px 0 }
+      .intro { max-width:none; font-size:16px }
+      .demo { padding:18px }
+      nav { gap:14px }
+      .bar { gap:8px }
+      .switch button { padding:6px 9px }
+      .demo .bar:last-child { flex-wrap:wrap }
+      footer .wrap { gap:12px }
+    }
+    @media(max-width:530px) {
+      header .wrap { min-height:62px; gap:8px }
+      header nav a:not(:last-child) { display:none }
+      .brand { font-size:16px }
+      h1 { font-size:clamp(34px,10vw,48px) }
+      .actions { gap:16px; font-size:14px }
+      .primary { padding:10px 12px }
+      pre { padding:17px; font-size:14px }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/codex-cn-guide/"><span aria-hidden="true">&gt;_</span>Codex 实战指南</a>
+      <nav aria-label="主导航"><a href="/codex-cn-guide/tools/agents-md-generator.html">项目规则生成器</a><a href="/codex-cn-guide/resources/templates.html">免费模板</a><a href="/codex-cn-guide/articles/">教程目录 ↗</a></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap grid">
+        <div>
+          <div class="kicker">动手练习 / 01</div>
+          <h1>用 Codex 修好<br><span>一个搜索框</span></h1>
+          <p class="intro">明明有两篇 Codex 教程，为什么粘贴关键词后却搜不到？切换到“修复后”，再改改输入，看看哪一步影响了结果。</p>
+          <div class="actions"><a class="primary" href="#task">复制调试任务 ↓</a><a href="/codex-cn-guide/articles/codex-cli-quickstart.html">先安装 Codex CLI →</a></div>
+        </div>
+        <section class="demo" aria-labelledby="try">
+          <div class="bar">
+            <h2 id="try">试搜教程</h2>
+            <div class="switch" role="group" aria-label="匹配方式">
+              <button id="before" type="button" aria-pressed="true">修复前</button>
+              <button id="after" type="button" aria-pressed="false">修复后</button>
+            </div>
+          </div>
+          <label class="query">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" aria-label="输入练习关键词" id="query" value=" CODEX " maxlength="60" autocomplete="off" spellcheck="false" placeholder="输入关键词">
+          </label>
+          <small class="detail" id="detail">实际匹配「·CODEX·」</small>
+          <div class="results" id="results" aria-live="polite" aria-atomic="true">
+            <strong>找到 0 篇</strong><span>试试去掉首尾空格，把 CODEX 改成 Codex。</span>
+          </div>
+          <div class="bar"><span>· 代表空格，输入仅在本机处理</span><button class="reset" id="reset" type="button">重置示例 ↺</button></div>
+          <noscript>互动练习需启用 JavaScript。下方有完整示例和预期结果。</noscript>
+        </section>
+      </div>
+    </section>
+    <section class="wrap grid lesson">
+      <div>
+        <div class="kicker">01 / 复现问题</div>
+        <h2>先把两个原因拆开</h2>
+        <p>在“修复前”输入 <code>Codex</code> 可以找到两篇文章。只改成全大写，结果就变成零篇。换回原来的大小写，再在开头加一个空格，结果也会变成零篇。</p>
+        <p>原来的 <code>includes()</code> 会区分大小写，空格也会参与匹配。先去掉关键词两端的空格，再将标题和关键词都转成小写，能同时解决这两个问题。</p>
+      </div>
+      <div>
+        <div class="code-head">search.js · 有问题的最小示例</div>
+        <pre><code>const titles = [
+  "Codex CLI 安装与登录",
+  "Codex 调试实战",
+  "AGENTS.md 项目规则"
+]
+
+function search(query) {
+  return titles.filter(title =&gt;
+    <em>title.includes(query)</em>
+  )
+}</code></pre>
+      </div>
+    </section>
+    <section class="wrap steps" id="task">
+      <div class="kicker">02 / 交给 Codex</div>
+      <h2>把“搜不到”改写成可验证的任务</h2>
+      <p>新建一个空文件夹，将上方示例存为 <code>search.js</code>。在该目录启动 Codex，粘贴下面的任务。</p>
+      <div class="grid">
+        <div class="task">
+          <h3>调试提示词</h3>
+          <p id="prompt">读取 search.js，先用带首尾空格的全大写关键词“ CODEX ”复现搜索失败。只修改 search 函数，忽略关键词首尾空白和英文大小写。保留标题原文、顺序和中间空格，不引入依赖。分别用“ CODEX ”、“cli”、全空格和“xyz”验证，预期结果依次为 2、1、3、0 篇。报告修改前后的实际结果，若无法运行测试，请说明原因。</p>
+          <button type="button" id="copy">复制提示词</button>
+          <small id="status" role="status"></small>
+        </div>
+        <div>
+          <h3>亲手跑一遍这四项检查</h3>
+          <ol>
+            <li><code> CODEX </code> 应找到安装与调试两篇，顺序不变。</li>
+            <li><code>cli</code> 应只找到安装教程，标题仍保留大写的 CLI。</li>
+            <li>只输入空格时，应恢复全部三篇。</li>
+            <li><code>xyz</code> 没有匹配内容，应显示零篇。</li>
+          </ol>
+          <p>再试一次 <code>Codex CLI</code>。如果把所有空格都删掉，这一条可能会失败。想继续练习，可以阅读<a href="/codex-cn-guide/articles/debug-with-codex.html">完整调试流程</a>。</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap more" aria-label="延伸阅读">
+      <div class="kicker">03 / 继续练习</div>
+      <a href="/codex-cn-guide/articles/prompt-templates.html">用提示词写清修改范围和验收标准 <span>→</span></a>
+      <a href="/codex-cn-guide/tools/agents-md-generator.html">把测试命令写进 AGENTS.md <span>→</span></a>
+      <a href="/codex-cn-guide/articles/code-review-checklist.html">提交前，用检查清单审查改动 <span>→</span></a>
+      <a href="/codex-cn-guide/">查看《Codex 实战指南》完整学习路线 <span>→</span></a>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>AKA-VIJAY 维护的独立中文教程站，与 OpenAI 无隶属关系。</span><nav aria-label="网站信息"><a href="/codex-cn-guide/about.html">关于本站</a><a href="/codex-cn-guide/privacy.html">隐私政策</a><a href="https://github.com/AKA-VIJAY/codex-cn-guide">GitHub ↗</a></nav></div></footer>
+  <script>
+    const catalogue = [
+      ["Codex CLI 安装与登录", "codex-cli-quickstart"],
+      ["Codex 调试实战", "debug-with-codex"],
+      ["AGENTS.md 项目规则", "agents-md-template"]
+    ]
+    const byId = id => document.getElementById(id)
+    const input = byId("query")
+    let fixed = false
+    function showResults() {
+      const term = fixed ? input.value.trim().toLowerCase() : input.value
+      const found = catalogue.filter(([title]) => (fixed ? title.toLowerCase() : title).includes(term))
+      byId("before").setAttribute("aria-pressed", String(!fixed))
+      byId("after").setAttribute("aria-pressed", String(fixed))
+      byId("detail").textContent = term ? "实际匹配「" + term.replace(/ /g, "·") + "」" : "空关键词，显示全部教程"
+      const label = document.createElement("strong")
+      label.textContent = "找到 " + found.length + " 篇"
+      const results = byId("results")
+      results.replaceChildren(label)
+      if (!found.length) {
+        const tip = document.createElement("span")
+        tip.textContent = !fixed && term === input.defaultValue ? "试试去掉首尾空格，把 CODEX 改成 Codex。" : "没有匹配的标题，试试 Codex 或 CLI。"
+        results.append(tip)
+      }
+      for (const [title, slug] of found) {
+        const link = document.createElement("a")
+        link.textContent = title
+        link.href = "/codex-cn-guide/articles/" + slug + ".html"
+        results.append(link)
+      }
+    }
+    input.addEventListener("input", showResults)
+    byId("before").onclick = () => { fixed = false; showResults() }
+    byId("after").onclick = () => { fixed = true; showResults() }
+    byId("reset").onclick = () => { input.value = input.defaultValue; fixed = false; showResults() }
+    byId("copy").onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(byId("prompt").textContent)
+        byId("status").textContent = " 已复制"
+      } catch {
+        byId("status").textContent = " 请选中上方文字手动复制"
+      }
+    }
+    showResults()
+  </script>
+</body>
+</html>
