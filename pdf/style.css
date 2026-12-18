@@ -149,8 +149,12 @@ textarea{resize:vertical;min-height:156px;margin-block:12px}
 #editor{display:block;border:0;width:calc(100% + 20px);margin:-10px -10px -14px;height:420px}
 html[data-embedded], html[data-embedded] body{background:transparent;min-width:0;overflow-x:hidden}
 html[data-embedded] #shell{padding:10px 10px 14px;display:flow-root}
-.sponsor{margin:12px auto 38px;text-align:center;width:100%;max-width:900px;min-height:110px}
-.sponsor small{display:block;font-size:12px;line-height:2;color:var(--quiet)}
+.sponsor{margin:0 auto 36px;text-align:center;width:100%;max-width:900px;border-block:1px solid var(--line,#dcdce6);padding:10px 0 18px}
+.sponsor small{display:block;font-size:12px;line-height:16px;margin-bottom:6px;color:var(--quiet)}
+.sponsor ins.adsbygoogle{width:100%;max-width:728px;height:90px;margin:0 auto;text-decoration:none;background:transparent}
+@media(max-width:799px){.sponsor ins.adsbygoogle{max-width:468px;height:60px}}
+@media(max-width:539px){.sponsor ins.adsbygoogle{max-width:320px;height:100px}.sponsor{margin-bottom:30px}}
+@media(max-width:359px),(max-height:640px){.sponsor ins.adsbygoogle{height:50px}}
 #privacy a{text-decoration:underline;color:var(--violet);text-underline-offset:3px}
 #copyright{display:flex;align-items:center;flex-wrap:wrap;gap:18px;flex:1}
 footer .wrap{flex-wrap:wrap}
