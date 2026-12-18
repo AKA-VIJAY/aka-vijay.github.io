@@ -79,6 +79,8 @@
     .more a { border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; padding:17px 0; gap:12px; font-size:18px; font-weight:600 }
     .more span { color:#09724a }
     footer .wrap { padding:28px 0; font-size:14px; color:#b4ccbf; flex-wrap:wrap }
+    header nav .pdf-link { color:var(--mint); white-space:nowrap }
+    @media(max-width:900px) { header nav .templates { display:none } }
     @media(max-width:840px) {
       .grid { grid-template-columns:minmax(0,1fr); gap:28px }
       .wrap { width:min(92%,600px) }
@@ -93,7 +95,7 @@
     }
     @media(max-width:530px) {
       header .wrap { min-height:62px; gap:8px }
-      header nav a:not(:last-child) { display:none }
+      header nav a:not(:last-child):not(.pdf-link) { display:none }
       .brand { font-size:16px }
       h1 { font-size:clamp(34px,10vw,48px) }
       .actions { gap:16px; font-size:14px }
@@ -106,7 +108,7 @@
   <header>
     <div class="wrap">
       <a class="brand" href="/codex-cn-guide/"><span aria-hidden="true">&gt;_</span>Codex 实战指南</a>
-      <nav aria-label="主导航"><a href="/codex-cn-guide/tools/agents-md-generator.html">项目规则生成器</a><a href="/codex-cn-guide/resources/templates.html">免费模板</a><a href="/codex-cn-guide/articles/">教程目录 ↗</a></nav>
+      <nav aria-label="主导航"><a class="pdf-link" href="/pdf/">PDF 工具</a><a href="/codex-cn-guide/tools/agents-md-generator.html">项目规则生成器</a><a class="templates" href="/codex-cn-guide/resources/templates.html">免费模板</a><a href="/codex-cn-guide/articles/">教程目录 ↗</a></nav>
     </div>
   </header>
   <main>
@@ -189,6 +191,7 @@ function search(query) {
       <a href="/codex-cn-guide/articles/prompt-templates.html">用提示词写清修改范围和验收标准 <span>→</span></a>
       <a href="/codex-cn-guide/tools/agents-md-generator.html">把测试命令写进 AGENTS.md <span>→</span></a>
       <a href="/codex-cn-guide/articles/code-review-checklist.html">提交前，用检查清单审查改动 <span>→</span></a>
+      <a href="/pdf/">在线合并、拆分与转换 PDF，文件留在本机 <span>→</span></a>
       <a href="/codex-cn-guide/">查看《Codex 实战指南》完整学习路线 <span>→</span></a>
     </section>
   </main>
