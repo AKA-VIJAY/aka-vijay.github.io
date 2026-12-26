@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>用 Codex 修好一个搜索框｜Codex 实战指南</title>
-  <meta name="description" content="输入带空格的关键词，直接试出搜索失败的原因。用一段能复制的 Codex 任务、一个小函数和四个测试练习调试，继续阅读中文安装教程与项目指南。">
+  <meta name="description" content="输入带空格的关键词，直接试出搜索失败的原因。用可下载的 Codex 调试项目、一个小函数和六个测试练习调试，继续阅读中文安装教程与项目指南。">
   <meta name="google-adsense-account" content="ca-pub-2228193488482404">
   <link rel="canonical" href="https://aka-vijay.github.io/">
   <meta name="theme-color" content="#081811">
@@ -170,23 +170,26 @@ function search(query) {
     <section class="wrap steps" id="task">
       <div class="kicker">02 / 交给 Codex</div>
       <h2>把“搜不到”改写成可验证的任务</h2>
-      <p>新建一个空文件夹，将上方示例存为 <code>search.js</code>。在该目录启动 Codex，粘贴下面的任务。</p>
+      <p><a href="/downloads/codex-search-starter.zip" download>下载可运行的完整练习项目（ZIP，约 4 KB）↓</a>。解压后在项目目录打开终端。项目自带 <code>AGENTS.md</code>、搜索函数和六项测试；需要 Node.js 和 npm，无第三方依赖，不用运行 npm install。</p>
+      <p>先运行 <code>npm test</code>。在 Node.js v24.24.0 与 npm 11.21.3 中验证，初始项目应有 3 通过、3 失败；这是故意保留的故障。随后在该目录启动 Codex，粘贴下面的任务。</p>
       <div class="grid">
         <div class="task">
           <h3>调试提示词</h3>
-          <p id="prompt">读取 search.js，先用带首尾空格的全大写关键词“ CODEX ”复现搜索失败。只修改 search 函数，忽略关键词首尾空白和英文大小写。保留标题原文、顺序和中间空格，不引入依赖。分别用“ CODEX ”、“cli”、全空格和“xyz”验证，预期结果依次为 2、1、3、0 篇。报告修改前后的实际结果，若无法运行测试，请说明原因。</p>
+          <p id="prompt">先运行 npm test 并报告失败用例。只修改 src/search.cjs 的 search 函数：忽略关键词首尾空白和英文字母大小写，不改标题、顺序、词间空格、测试或依赖。再次运行 npm test，报告实际测试结果和变更文件。如果不能运行测试，请明确说明。</p>
           <button type="button" id="copy">复制提示词</button>
           <small id="status" role="status"></small>
         </div>
         <div>
-          <h3>亲手跑一遍这四项检查</h3>
+          <h3>亲手跑一遍这六项检查</h3>
           <ol>
             <li><code> CODEX </code> 应找到安装与调试两篇，顺序不变。</li>
             <li><code>cli</code> 应只找到安装教程，标题仍保留大写的 CLI。</li>
             <li>只输入空格时，应恢复全部三篇。</li>
             <li><code>xyz</code> 没有匹配内容，应显示零篇。</li>
+            <li><code>Codex CLI</code> 应找到安装教程，保留词间空格。</li>
+            <li><code>CodexCLI</code> 不应匹配任何标题。</li>
           </ol>
-          <p>再试一次 <code>Codex CLI</code>。如果把所有空格都删掉，这一条可能会失败。想继续练习，可以阅读<a href="/codex-cn-guide/articles/debug-with-codex.html">完整调试流程</a>。</p>
+          <p>修复后再次运行 <code>npm test</code>，应得到 6 通过、0 失败。测试会核对标题文本与顺序，不只是数量。想继续练习，可以阅读<a href="/codex-cn-guide/articles/debug-with-codex.html">完整调试流程</a>。</p>
         </div>
       </div>
     </section>
