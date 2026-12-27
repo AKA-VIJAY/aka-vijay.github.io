@@ -160,3 +160,14 @@ html[data-embedded] #shell{padding:10px 10px 14px;display:flow-root}
 footer .wrap{flex-wrap:wrap}
 @media(min-width:681px){html[data-embedded] #drop{min-height:340px}}
 @media(max-width:680px){#editor{height:370px}#copyright{gap:11px}}
+
+/* Reproducible editorial examples belong below the existing tool, not in the file sandbox. */
+.case-study{border-top:1px solid var(--line);padding-top:20px;margin:15px 0 35px;color:#4b5065;font-size:15px;line-height:1.8}
+.case-study h3{color:var(--ink,#222539);font-size:19px;line-height:1.4;margin:20px 0 8px}
+.case-study p{margin:10px 0;overflow-wrap:anywhere}
+.case-study a{color:var(--violet);text-decoration:underline;text-underline-offset:3px}
+.case-study code{background:#eeedf8;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.case-study .test-meta{font-size:12px;color:#63697c}
+#how .case-study ol{padding:6px 0 10px}
+#how .case-study li{display:list-item;list-style:decimal;list-style-position:outside;margin:8px 0 8px 24px}
+#how .case-study li:before{content:none}
