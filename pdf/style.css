@@ -171,3 +171,14 @@ footer .wrap{flex-wrap:wrap}
 #how .case-study ol{padding:6px 0 10px}
 #how .case-study li{display:list-item;list-style:decimal;list-style-position:outside;margin:8px 0 8px 24px}
 #how .case-study li:before{content:none}
+
+/* FoldPDF controls share the portal's neutral-green system. Conversion and
+   language-switch logic are unchanged; this stylesheet also serves the editor. */
+:root{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--ink:#333;--quiet:#56665e;--line:#dbe2dc;--violet:#146e50;--deep:#10583f;--soft:#eef5ef;--teal:#087962;background:#f7f8f2}
+#drop{background:#f1f8f2;border:2px dashed #a8c9b4;background-image:radial-gradient(#cbded0 1px,transparent 1px);background-size:18px 18px;border-radius:12px}
+#drop:hover,.over #drop{border-color:#146e50}
+#work,#bench{border-radius:12px}
+.primary,.save{background:#36e39a;background-image:none;color:#102d22;border:1px solid transparent;border-radius:8px;box-shadow:none}
+.primary:not(:disabled):hover,.save:hover,#drop:hover .choose{background:#63e9ae;color:#102d22;box-shadow:none;transform:none}
+a:hover{color:#086448}
+:focus-visible{outline:3px solid #146e50;outline-offset:3px}
