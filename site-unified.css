@@ -182,3 +182,6 @@ body.unified-site .pdf-nav-row .menu>div{z-index:25}
  body.unified-site .final-actions{margin-top:12px}
  body.unified-site .code-window pre{padding:16px}
 }
+/* Avoid short last-line fragments on compact cards and narrow screens. */
+body.unified-site .u-intro h1,body.unified-site .u-card h2,body.unified-site .u-card h3{ text-wrap:balance }
+body.unified-site .u-intro p:not(.u-meta),body.unified-site .u-card p{ text-wrap:pretty }
